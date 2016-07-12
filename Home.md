@@ -20,6 +20,7 @@ The Open OnDemand Project is an open-source software project, based on the Ohio 
     * [Discover URI](#discover-uri)
     * [Public URI](#public-uri)
     * [Register URI](#register-uri)
+  * [OSC Portals](#osc-portals)
 * [System Apps](#system-apps)
 
 ## Components
@@ -362,6 +363,86 @@ To access any resource underneath the `/register` URI you **MUST**:
 ```sh
 # Accessing the registration page
 https://<PORTAL>.osc.edu/register  =>  /var/www/ood/register/index.php
+```
+
+### OSC Portals
+
+Available OSC Portals:
+
+| `<PORTAL>` | `<HOST>` |
+| ---------- | -------- |
+| `ondemand` | `websvcs08` |
+| `awesim`   | `websvcs??` |
+
+#### Add/Update System Apps (requires root)
+
+The system apps are maintained by mirroring the following directory:
+
+```
+/nfs/gpfs/PZS0645/ood_portals/<PORTAL>/sys
+```
+
+The command to mirror this directory (**performed** on `websvcsXX`) is:
+
+```sh
+# Mirror the deployment directory with the staged directory
+sudo rsync -rlptvu --delete /nfs/gpfs/PZS0645/ood_portals/<PORTAL>/sys/ /var/www/ood/apps/sys
+```
+
+#### Add/Update User Apps (requires root)
+
+Each `<USER>` directory on the local disk will be given an appropriate permission such that only members of the `<GROUP>` can access the user's shared apps. This is an important security condition so that users don't access malicious developers' apps.
+
+| `<PORTAL>` | `<GROUP>` |
+| ---------- | --------- |
+| `ondemand` | `<USER>`'s primary group |
+| `awesim`   | `awesim`  |
+
+To register a developer with username `<USER>` and groupname `<GROUP>` (**performed** on `websvcsXX`):
+
+```sh
+# Create the user's app sharing directory
+sudo mkdir -p /var/www/ood/apps/usr/<USER>
+
+# Set proper permissions so only primary group members can access shared apps
+# NB: This is important or any user can access this developer's apps which can be a security risk
+sudo chmod 750 /var/www/ood/apps/usr/<USER>
+sudo chgrp <GROUP> /var/www/ood/apps/usr/<USER>
+
+# Create symlink to user's shared apps location in their homedir for given portal
+# NB: May need to create the directory for the user in their home directory
+sudo -u <USER> mkdir -p ~<USER>/<PORTAL>/share
+sudo ln -s ~<USER>/<PORTAL>/share /var/www/ood/apps/usr/<USER>/gateway
+```
+
+Now the user can update/maintain his or her own apps within their home directory:
+
+```sh
+~/<PORTAL>/share/*
+```
+
+#### Add/Update Dev Apps
+
+The user will need to create the required dev directory in their home directory in order to develop apps on the given `<PORTAL>`:
+
+```sh
+# Create directory that holds dev apps
+mkdir -p ~/<PORTAL>/dev
+```
+
+#### Add/Update Public Assets (requires root)
+
+The public assets are maintained by mirroring the following directory:
+
+```
+/nfs/gpfs/PZS0645/ood_portals/<PORTAL>/public
+```
+
+The command to mirror this directory (**performed** on `websvcsXX`) is:
+
+```sh
+# Mirror the deployment directory with the staged directory
+sudo rsync -rlptvu --delete /nfs/gpfs/PZS0645/ood_portals/<PORTAL>/public/ /var/www/ood/public
 ```
 
 ## System Apps
