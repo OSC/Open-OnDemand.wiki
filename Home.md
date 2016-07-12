@@ -277,7 +277,7 @@ This is the strategy currently employed at the OSC OnDemand and OSC AweSim porta
 
 Apps are deployed on the local disk of the host serving the Open OnDemand portal. Care must be taken for user shared apps as they are deployed through symlinks to the corresponding user's home directory on the shared file system.
 
-```
+```sh
 /var/www/ood                                       # drwxr-xr-x  root    root
 ├── apps                                           # drwxr-xr-x  root    root
 │   ├── sys                                        # drwxr-xr-x  root    root
