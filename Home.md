@@ -26,6 +26,9 @@ The Open OnDemand Project is an open-source software project, based on the Ohio 
     * [Add/Update Dev Apps](#addupdate-dev-apps)
     * [Add/Update Public Assets (requires root)](#addupdate-public-assets-requires-root)
 * [System Apps](#system-apps)
+    * [Dashboard App](#dashboard-app)
+    * [Shell App](#shell-app)
+    * [Files App](#files-app)
 
 ## Components
 
@@ -450,3 +453,11 @@ sudo rsync -rlptvu --delete /nfs/gpfs/PZS0645/ood_portals/<PORTAL>/public/ /var/
 ```
 
 ## System Apps
+
+These are the apps deployed by the system administrator on the local disk that are accessible by all users.
+
+### Dashboard App
+
+### Shell App
+
+### Files App
