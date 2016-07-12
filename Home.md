@@ -14,6 +14,7 @@ The Open OnDemand Project is an open-source software project, based on the Ohio 
   * [[Authentication] Deploy the Registration Page](#authentication-deploy-the-registration-page)
   * [[Authentication] Deploy Mapping Helper Scripts](https://github.com/OSC/Open-OnDemand/wiki#authentication-deploy-mapping-helper-scripts)
 * [App Deployment Strategy](#app-deployment-strategy)
+* [System Apps](#system-apps)
 
 ## Components
 
@@ -263,3 +264,5 @@ After a user is authenticated and it is determined that no mapping exists to a l
 **FIXME**
 
 ## App Deployment Strategy
+
+## System Apps
