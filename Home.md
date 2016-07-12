@@ -4,7 +4,7 @@ The Open OnDemand Project is an open-source software project, based on the Ohio 
 
 * [Components](#components)
   * [Proxy and PUN](#proxy-and-pun)
-  * [Authentication and Authorization)(#authentication-and-authorization)
+  * [Authentication and Authorization](#authentication-and-authorization)
 * [Installation](#installation)
 * [App Deployment Strategy](#app-deployment-strategy)
 
