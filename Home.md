@@ -15,6 +15,11 @@ The Open OnDemand Project is an open-source software project, based on the Ohio 
   * [[Authentication] Deploy Mapping Helper Scripts](https://github.com/OSC/Open-OnDemand/wiki#authentication-deploy-mapping-helper-scripts)
 * [App Deployment Strategy](#app-deployment-strategy)
   * [Local Directory Structure](#local-directory-structure)
+  * [Mapping URI to Local Directory Structure](#mapping-uri-to-local-directory-structure)
+    * [Apps URI](#apps-uri)
+    * [Discover URI](#discover-uri)
+    * [Public URI](#public-uri)
+    * [Register URI](#register-uri)
 * [System Apps](#system-apps)
 
 ## Components
@@ -309,7 +314,7 @@ Apps are deployed on the local disk of the host serving the Open OnDemand portal
 
 ### Mapping URI to Local Directory Structure
 
-#### Apps
+#### Apps URI
 
 To access an app you **MUST**:
 
@@ -330,7 +335,7 @@ https://<PORTAL>.osc.edu/pun/usr/<USER>/<APP>  =>  /var/www/ood/apps/usr/<USER>/
 https://<PORTAL>.osc.edu/pun/dev/<APP>         =>  ~/<PORTAL>/dev/<APP>
 ```
 
-#### Discover
+#### Discover URI
 
 **Anyone** can access the resources underneath the `/discover` URI.
 
@@ -339,7 +344,7 @@ https://<PORTAL>.osc.edu/pun/dev/<APP>         =>  ~/<PORTAL>/dev/<APP>
 https://<PORTAL>.osc.edu/discover  =>  /var/www/ood/discover/index.php
 ```
 
-### Public
+#### Public URI
 
 **Anyone** can access the resources underneath the `/public` URI.
 
@@ -348,7 +353,7 @@ https://<PORTAL>.osc.edu/discover  =>  /var/www/ood/discover/index.php
 https://<PORTAL>.osc.edu/public/favicon.ico  =>  /var/www/ood/public/favicon.ico
 ```
 
-### Register
+#### Register URI
 
 To access any resource underneath the `/register` URI you **MUST**:
 
