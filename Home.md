@@ -1,1 +1,1 @@
- 
+Please see the `README.md` for documentation.
