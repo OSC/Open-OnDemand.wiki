@@ -21,6 +21,10 @@ The Open OnDemand Project is an open-source software project, based on the Ohio 
     * [Public URI](#public-uri)
     * [Register URI](#register-uri)
   * [OSC Portals](#osc-portals)
+    * [Add/Update System Apps (requires root)](#addupdate-system-apps-requires-root)
+    * [Add/Update User Apps (requires root)](#addupdate-user-apps-requires-root)
+    * [Add/Update Deve Apps](#addupdate-dev-apps)
+    * [Add/Update Public Assets (requires root)](#addupdate-public-assets-requires-root)
 * [System Apps](#system-apps)
 
 ## Components
