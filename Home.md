@@ -14,6 +14,7 @@ The Open OnDemand Project is an open-source software project, based on the Ohio 
   * [[Authentication] Deploy the Registration Page](#authentication-deploy-the-registration-page)
   * [[Authentication] Deploy Mapping Helper Scripts](https://github.com/OSC/Open-OnDemand/wiki#authentication-deploy-mapping-helper-scripts)
 * [App Deployment Strategy](#app-deployment-strategy)
+  * [Local Directory Structure](#local-directory-structure)
 * [System Apps](#system-apps)
 
 ## Components
@@ -264,5 +265,98 @@ After a user is authenticated and it is determined that no mapping exists to a l
 **FIXME**
 
 ## App Deployment Strategy
+
+This is the strategy currently employed at the OSC OnDemand and OSC AweSim portals for deploying apps. This is in no way a requirement, and system administrators are encouraged to explore different options.
+
+### Local Directory Structure
+
+Apps are deployed on the local disk of the host serving the Open OnDemand portal. Care must be taken for user shared apps as they are deployed through symlinks to the corresponding user's home directory on the shared file system.
+
+```
+/var/www/ood                                       # drwxr-xr-x  root    root
+├── apps                                           # drwxr-xr-x  root    root
+│   ├── sys                                        # drwxr-xr-x  root    root
+│   │   ├── APP                                    # drwxr-xr-x  root    root
+│   │   │   ├── config.ru                          # -rw-r--r--  root    root
+│   │   │   └── ...                                # -rw-r--r--  root    root
+│   │   ├── dashboard                              # drwxr-xr-x  root    root
+│   │   │   ├── config.ru                          # -rw-r--r--  root    root
+│   │   │   └── ...                                # -rw-r--r--  root    root
+│   │   └── ...                                    # drwxr-xr-x  root    root
+│   └── usr                                        # drwxr-xr-x  root    root
+│       ├── USER                                   # drwxr-x---  root    GROUP
+│       │   └── gateway -> ~USER/PORTAL/share      # lrwxrwxrwx  root    root
+│       │       ├── APP                            # drwx------+ USER    GROUP
+│       │       │   ├── config.ru                  # -rw-r--r--  USER    GROUP
+│       │       │   └── ...                        # -rw-r--r--  USER    GROUP
+│       │       └── ...                            # drwx------+ USER    GROUP
+│       └── efranz                                 # drwxr-x---  root    PZS0562
+│           └── gateway -> ~efranz/PORTAL/share    # lrwxrwxrwx  root    root
+│               ├── activejobs                     # drwx------+ efranz  PZS0562
+│               │   ├── config.ru                  # -rw-r--r--  efranz  PZS0562
+│               │   └── ...                        # -rw-r--r--  efranz  PZS0562
+│               └── ...                            # drwx------+ efranz  PZS0562
+├── discover                                       # drwxr-xr-x  root    root
+│   ├── index.php                                  # -rw-r--r--  root    root
+│   └── ...                                        # -rw-r--r--  root    root
+├── public                                         # drwxr-xr-x  root    root
+│   ├── favicon.ico                                # -rw-r--r--  root    root
+│   └── ...                                        # -rw-r--r--  root    root
+└── register                                       # drwxr-xr-x  root    root
+    ├── index.php                                  # -rw-r--r--  root    root
+    └── ...                                        # -rw-r--r--  root    root
+```
+
+### Mapping URI to Local Directory Structure
+
+#### Apps
+
+To access an app you **MUST**:
+
+  - be authenticated through Apache (in particular authenticated through CILogon)
+  - have authenticated user be mapped to a local system user
+  - have `uid > 1000`
+  - have a valid shell
+
+```sh
+# Accessing a system app
+https://<PORTAL>.osc.edu/pun/sys/<APP>         =>  /var/www/ood/apps/sys/<APP>
+
+# Accessing a user shared app
+https://<PORTAL>.osc.edu/pun/usr/<USER>/<APP>  =>  /var/www/ood/apps/usr/<USER>/gateway/<APP>
+                                               =>  ~<USER>/<PORTAL>/share/<APP>
+
+# Accessing your own sandbox app
+https://<PORTAL>.osc.edu/pun/dev/<APP>         =>  ~/<PORTAL>/dev/<APP>
+```
+
+#### Discover
+
+**Anyone** can access the resources underneath the `/discover` URI.
+
+```sh
+# Accessing the discovery page
+https://<PORTAL>.osc.edu/discover  =>  /var/www/ood/discover/index.php
+```
+
+### Public
+
+**Anyone** can access the resources underneath the `/public` URI.
+
+```sh
+# Accessing a publicly available resource
+https://<PORTAL>.osc.edu/public/favicon.ico  =>  /var/www/ood/public/favicon.ico
+```
+
+### Register
+
+To access any resource underneath the `/register` URI you **MUST**:
+
+  - be authenticated through Apache (in particular authenticated through CILogon)
+
+```sh
+# Accessing the registration page
+https://<PORTAL>.osc.edu/register  =>  /var/www/ood/register/index.php
+```
 
 ## System Apps
