@@ -281,7 +281,7 @@ Apps are deployed on the local disk of the host serving the Open OnDemand portal
 /var/www/ood                                       # drwxr-xr-x  root    root
 ├── apps                                           # drwxr-xr-x  root    root
 │   ├── sys                                        # drwxr-xr-x  root    root
-│   │   ├── APP                                    # drwxr-xr-x  root    root
+│   │   ├── <APP>                                  # drwxr-xr-x  root    root
 │   │   │   ├── config.ru                          # -rw-r--r--  root    root
 │   │   │   └── ...                                # -rw-r--r--  root    root
 │   │   ├── dashboard                              # drwxr-xr-x  root    root
@@ -289,14 +289,14 @@ Apps are deployed on the local disk of the host serving the Open OnDemand portal
 │   │   │   └── ...                                # -rw-r--r--  root    root
 │   │   └── ...                                    # drwxr-xr-x  root    root
 │   └── usr                                        # drwxr-xr-x  root    root
-│       ├── USER                                   # drwxr-x---  root    GROUP
-│       │   └── gateway -> ~USER/PORTAL/share      # lrwxrwxrwx  root    root
-│       │       ├── APP                            # drwx------+ USER    GROUP
-│       │       │   ├── config.ru                  # -rw-r--r--  USER    GROUP
-│       │       │   └── ...                        # -rw-r--r--  USER    GROUP
-│       │       └── ...                            # drwx------+ USER    GROUP
+│       ├── <USER>                                 # drwxr-x---  root    <GROUP>
+│       │   └── gateway -> ~<USER>/<PORTAL>/share  # lrwxrwxrwx  root    root
+│       │       ├── <APP>                          # drwx------+ <USER>  <GROUP>
+│       │       │   ├── config.ru                  # -rw-r--r--  <USER>  <GROUP>
+│       │       │   └── ...                        # -rw-r--r--  <USER>  <GROUP>
+│       │       └── ...                            # drwx------+ <USER>  <GROUP>
 │       └── efranz                                 # drwxr-x---  root    PZS0562
-│           └── gateway -> ~efranz/PORTAL/share    # lrwxrwxrwx  root    root
+│           └── gateway -> ~efranz/<PORTAL>/share  # lrwxrwxrwx  root    root
 │               ├── activejobs                     # drwx------+ efranz  PZS0562
 │               │   ├── config.ru                  # -rw-r--r--  efranz  PZS0562
 │               │   └── ...                        # -rw-r--r--  efranz  PZS0562
