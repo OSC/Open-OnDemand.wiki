@@ -8,4 +8,3 @@ convention of using dotenv gem and .env.production when deploying a shared app (
 
 **might be some overlap with explaining how app sharing works as well...**
 
-![Statusing a Job](images/JobStatusing.png)

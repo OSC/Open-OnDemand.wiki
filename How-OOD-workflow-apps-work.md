@@ -10,3 +10,5 @@
 1. terminology like staged directory
 
 ### 2\. **what the appkit gems provide for this**
+
+![Statusing a Job](images/JobStatusing.png)
