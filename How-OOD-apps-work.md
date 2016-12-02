@@ -5,3 +5,5 @@ Passenger apps
 convention of using dotenv gem and .env.production when deploying a shared app (app deployed in one place, read only location, but run as the user)
 
 **might be some overlap with explaining how app sharing works as well...**
+
+![Statusing a Job](../img/JobStatusing.png)
