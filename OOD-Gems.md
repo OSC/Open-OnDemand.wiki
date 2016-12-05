@@ -8,9 +8,7 @@ For building a web app:
 
 Utility:
 
-* [osc-vnc gem](https://github.com/AweSim-OSC/osc-vnc) - [docs](http://www.rubydoc.info/gems/osc-vnc) - help launch vnc sessions on compute nodes and Oxymoron cluster
-
-* [osc-reservations gem](https://github.com/AweSim-OSC/osc-reservations) - [docs](http://www.rubydoc.info/gems/osc-reservations) - **this is currently broken** - provide read-only information about the reserved nodes you have access to
+* TODO OSC/batch_connect
 
 Dependencies:
 
