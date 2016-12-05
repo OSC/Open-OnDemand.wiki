@@ -24,15 +24,15 @@ TODO
 
 1. updating status every request
 
-TODO
+Each time a workflow record of a running job is accessed in the database, a callback method is fired that checks the system for the status, and it updates accordingly. If the pbsid of a job is no longer in the system, the status is updated to completed. The programmer is responsible for providing job validation via a hook method that calls a `results_valid` method, which is used to validate job output data to determine if the job has run successfully.
 
 1. when all jobs going to completed state - trigger workflow going to completed
 
-TODO
+A workflow contains one or more jobs. On each update, the workflow checks the status of all jobs in the workflow. When all of the jobs in the workflow are completed, the workflow itself is updated to reflect the completed state.
 
 1. summary of the algorithms we employ (could be pictures)
 
-TODO
+TODO What are these?
 
 1. submit => copy job template, render template files, add in the files, specifying the batch jobs to submit with appropriate attributes using the staged directory
 
@@ -40,7 +40,13 @@ TODO
 
 1. terminology like staged directory
 
-TODO
+TODO 
+
+STAGED DIRECTORY - When a workflow is staged, a new directory is created that the jobs template and working files are copied into. The job is submitted from the staged directory and the results, as well as the PBS outputs, are returned to the staged directory.
+
+WORKFLOW - The workflow is the application's record of a specific job or chain of jobs. The workflow is maintained as a database record that tracks the name of the workflow, the staged directory (if set), the script name, and the batch host that the workflow was submitted to.
+  
+
 
 ### 2\. **what the appkit gems provide for this**    
 * [OOD Gems](OOD-Gems)
