@@ -6,9 +6,9 @@ convention of using dotenv gem and .env.production when deploying a shared app (
 
 ## The Open OnDemand Architecture
 
-* Zero Install Client
-* Single Persistent Apache frontend    
-* Per-user NGINX server backend
+* [Zero Install Client](zero-install-client)
+* [Single Persistent Apache frontend](single-persistent-apache-frontend)
+* [Per-user NGINX server backend](per-user-nginx-backend)
     * Launched by the frontend as the system user
     * Serves Open OnDemand Apps to the user
 * Applications submit interactive HPC jobs to the system 
