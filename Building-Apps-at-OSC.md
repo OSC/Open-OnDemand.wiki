@@ -4,34 +4,45 @@
 
 You can access `webtest04` in 2 ways:
 
-* ssh oakley.osc.edu and then from an Oakley login node ssh apps-test.awesim.org
+1. `ssh` into `oakley.osc.edu` and then from an Oakley login node `ssh` into `webtest04.hpc.osc.edu`
 
-* from the developer dashboard at ondemand.osc.edu, go to "My Sandbox Apps" or My Shared Apps" and click the "Shell" button next to an app to open the web based shell to that directory
+    ```
+    ssh oakley.osc.edu
+    ssh webtest04.hpc.osc.edu
+    ```
 
-__Question: Is developer dashboard available for Ondemand?__
+1. from the developer dashboard at ondemand.osc.edu, go to "My Sandbox Apps" or My Shared Apps" and click the "Shell" button next to an app to open the web based shell to that directory
+
+    __FIXME: Question: Is developer dashboard available for Ondemand?__
 
 ### 2. Environment setup: use software collections (scl)
    
-Run this command to start bash with the software packages available:
+Run the following command to start bash with the software packages available:
 
-```   
-   efranz@webtest04:~$ scl enable rh-ruby22 nodejs010 git19 v8314 python27 -- bash
+   ```bash   
+   scl enable rh-ruby22 nodejs010 git19 v8314 python27 -- bash
+   ```
+   
+   Then, verify that the `rh-ruby22` package is enabled.
+   
+   ```
    efranz@webtest04:~$ which ruby
    /opt/rh/rh-ruby22/root/usr/bin/ruby
    efranz@webtest04:~$
    efranz@webtest04:~$ ruby --version
    ruby 2.2.2p95 (2015-04-13 revision 50295) [x86_64-linux-gnu]
-```
+   ```
 
-Or add this to your .bash_profile:
+Alternatively, add this to your .bash_profile to persist these settings on login:
 
-```
-if [[ ${HOSTNAME%%.*} == webtest04* ]]
-then
-  scl enable rh-ruby22 nodejs010 git19 v8314 python27 -- bash
-fi
-```
-Note that we now use Ruby 2.2.2 (instead of Ruby 2.0.0).
+    ```
+    if [[ ${HOSTNAME%%.*} == webtest04* ]]
+    then
+      scl enable rh-ruby22 nodejs010 git19 v8314 python27 -- bash
+    fi
+    ```
+    
+Note that we now use Ruby 2.2.2.
 
 ### 3. Install gems of an app in vendor/bundle
 
@@ -47,9 +58,9 @@ This will install all the gems from GitHub or rubygems.org into $APPROOT/vendor/
 
 Dev apps are any directory under ~/ondemand/dev.
 
-### 5. Access https://ondemand3-dev.hpc.awesim.org for accessing and testing apps
+### 5. Access https://ondemand3-dev.osc.edu for accessing and testing apps
 
-Development apps will be available at https://ondemand3-dev.hpc.awesim.org/pun/dev/<APP_NAME>
+Development apps will be available at https://ondemand3-dev.osc.edu/pun/dev/<APP_NAME>
 
 Shared apps will be available at https://ondemand.osc.edu/pun/share/<APP_NAME>
 
