@@ -10,6 +10,8 @@ Utility:
 
 * TODO OSC/batch_connect
 
+* TODO OSC/ood_job
+
 Dependencies:
 
 * [osc-machete gem](https://github.com/AweSim-OSC/osc-machete) - [docs](http://www.rubydoc.info/gems/osc-machete/) - submit, check the status, setup dependencies, and stop batch jobs; a generic interface that sits in front of pbs-ruby 
