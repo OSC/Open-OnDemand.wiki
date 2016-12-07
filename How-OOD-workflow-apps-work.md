@@ -20,7 +20,13 @@ TODO
 
 1. what happens when a user submits
 
-TODO
+TODO Make a graph for this one
+
+When a user submits a job via an OOD app workflow, several processes take place automatically. 
+ 
+  * First, a new stage directory is created at a location defined by the OOD Dataroot. 
+  * The workflow model is updated to maintain this path, which is used for job submission and accessing results.
+  * The Job template files are then rendered into the the staged directory. During this process, a file or files that has been prepared using the [mustache](https://mustache.github.io/) templating syntax is filled in by the methods defined on the workflow model.
 
 1. updating status every request
 
@@ -40,11 +46,14 @@ TODO
 
 1. terminology like staged directory
 
-TODO 
+TODO
+ 
+JOB TEMPLATE - TODO
 
 STAGED DIRECTORY - When a workflow is staged, a new directory is created that the jobs template and working files are copied into. The job is submitted from the staged directory and the results, as well as the PBS outputs, are returned to the staged directory.
 
 WORKFLOW - The workflow is the application's record of a specific job or chain of jobs. The workflow is maintained as a database record that tracks the name of the workflow, the staged directory (if set), the script name, and the batch host that the workflow was submitted to.
+
   
 
 
