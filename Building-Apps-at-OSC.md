@@ -1,6 +1,6 @@
 ### 1. App development at OSC takes place on webtest04.hpc.osc.edu
 
-### * NOTE: I'm using webtest04 because it's the only VM available from Oakley (that doesn't require a Bastion login) that I know of at this time.
+*NOTE: I'm using webtest04 because it's the only VM available from Oakley (that doesn't require a Bastion login) that I know of at this time.*
 
 You can access `webtest04` in 2 ways:
 
@@ -13,7 +13,6 @@ You can access `webtest04` in 2 ways:
 
 1. from the developer dashboard at ondemand.osc.edu, go to "My Sandbox Apps" or My Shared Apps" and click the "Shell" button next to an app to open the web based shell to that directory
 
-    __FIXME: Question: Is developer dashboard available for Ondemand?__
 
 ### 2. Environment setup: use software collections (scl)
    
