@@ -1,6 +1,6 @@
 Starting in your home directory:
 
-```
+```sh
 mkdir -p ~ondemand/dev/ps
 cd ~ondemand/dev/ps
 vim config.ru
