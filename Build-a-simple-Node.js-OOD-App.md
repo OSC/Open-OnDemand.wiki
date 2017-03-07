@@ -11,8 +11,8 @@
 
 2. Add these contents to app.js:
 
-  ```ruby
-  # a minimal node app that displays your running processes on the OOD web host
+  ```javascript
+  // a minimal node app that displays your running processes on the OOD web host
   var http = require('http');
   var exec = require('child_process').exec;
 
