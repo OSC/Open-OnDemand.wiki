@@ -3,19 +3,24 @@ Starting in your home directory:
 ```sh
 mkdir -p ~/ondemand/dev/ps
 cd ~/ondemand/dev/ps
-vim config.ru
+vim app.js
 ```
 
-Add these contents to config.ru:
+Add these contents to app.js:
 
 ```ruby
-# a minimal rack app that displays your running processes on the OOD web host
-run Proc.new { |env|
-  content = "<h2>Process list generated at: #{Time.now}</h2>"
-  content += "<pre>" + `ps ufx` + "</pre>"
+# a minimal node app that displays your running processes on the OOD web host
+var http = require('http');
+var exec = require('child_process').exec;
 
-  ['200', {'Content-Type' => 'text/html'}, [content]]
-}
+var server = http.createServer(function (request, response){
+    exec('ps ufx', function(error, stdout, stderr){
+        response.writeHead(200, {"Content-Type": "text/html"});
+        response.write("<h2>" + new Date() + "</h2>");
+        response.write("<pre>" + stdout + "</pre>\n");
+        response.end();
+    });
+});
 ```
 
 Access the app via /pun/dev/ps URL on your OnDemand instance i.e. https://ondemand.osc.edu/pun/dev/ps or https://webdev05.osc.edu/pun/dev/ps
