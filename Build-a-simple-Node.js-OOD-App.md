@@ -28,7 +28,7 @@ Access the app via /pun/dev/ps URL on your OnDemand instance i.e. https://ondema
 To deploy to production, first add a manifest.yml YAML file specifying the title, category, and optionally icon:
 
 ```yaml
-name: PS
+name: ps
 category: Clusters
 icon: fa://list
 ```
