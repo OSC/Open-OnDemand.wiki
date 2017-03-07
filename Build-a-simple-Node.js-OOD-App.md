@@ -28,7 +28,7 @@
   
   ```
 
-3. Access the app via /pun/dev/ps URL on your OnDemand instance i.e. https://ondemand.osc.edu/pun/dev/ps or https://webdev05.osc.edu/pun/dev/ps
+3. Access the app via /pun/dev/ps URL on your OnDemand instance i.e. https://ondemand.osc.edu/pun/dev/ps or https://webdev05.hpc.osc.edu/pun/dev/ps
 
 ### Deploy to production
 
